@@ -21,6 +21,7 @@ A gyroscope works by detecting rate of rotation, so by using modern android phon
 
 
 Development instructions:
+
 The gyroscope functionality should be declared in a viewmodel, and basic creation and functions should resemble something close to the following:
 
 ```
