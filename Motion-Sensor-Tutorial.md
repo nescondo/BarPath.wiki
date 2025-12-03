@@ -7,7 +7,8 @@ Gradle 8.13
 Development instructions:
 The gyroscope functionality should be declared in a viewmodel, and resemble something close to the following:
 
-`
+```
+
 class TrackingScreenViewModel(app: Application) : AndroidViewModel(app), SensorEventListener {
     private val _gyro = MutableStateFlow(FloatArray(3))
     val gyro = _gyro.asStateFlow()
