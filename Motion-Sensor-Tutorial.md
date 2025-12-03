@@ -4,6 +4,8 @@ Requirements for current development:
 
 Android Studio Narwhal 3 Feature Drop | 2025.1.3 
 [https://developer.android.com/studio/releases/past-releases/as-narwhal-3-feature-drop-release-notes](https://developer.android.com/studio/releases/past-releases/as-narwhal-3-feature-drop-release-notes)
+
+
 Gradle 8.13
 Kotlin 1.9+
 Android SDK 24+
