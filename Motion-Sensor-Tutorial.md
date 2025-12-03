@@ -9,6 +9,12 @@ Kotlin 1.9+
 Android SDK 24+
 Phone with gyroscope sensor
 
+Technical summary:
+
+A gyroscope works by detecting rate of rotation, so by using modern android phones' gyroscopes, we can determine when a person's phone is rotating in their pocket during the different parts during a squat (down/at bottom/up) by measuring the rate of rotation
+<img width="1400" height="1050" alt="image" src="https://github.com/user-attachments/assets/168d61e2-bd55-4e33-9b83-1fe2ffe8b09c" />
+
+
 Development instructions:
 The gyroscope functionality should be declared in a viewmodel, and basic creation and functions should resemble something close to the following:
 
