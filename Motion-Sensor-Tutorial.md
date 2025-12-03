@@ -16,7 +16,7 @@ A gyroscope works by detecting rate of rotation, so by using modern android phon
 
 <img width="300" height="200" alt="image" src="https://github.com/user-attachments/assets/168d61e2-bd55-4e33-9b83-1fe2ffe8b09c" />
 
-
+<br>
 
 
 Development instructions:
