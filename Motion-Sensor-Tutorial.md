@@ -9,8 +9,7 @@ Kotlin 1.9+
 Android SDK 24+
 Phone with gyroscope sensor
 
-
-
+\n\n
 
 Technical summary:
 
