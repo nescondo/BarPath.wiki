@@ -37,7 +37,9 @@ fun startSensors() {
     fun stopSensors() {
         sensorManager.unregisterListener(this)
     }
-}`
+}```
+
+a
 
 
 
