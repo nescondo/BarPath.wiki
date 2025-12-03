@@ -277,7 +277,7 @@ Combined, these code segments will provide the base functionality for handling t
 
 Alternatively, a developer may decide to go with different methods of tracking, such as by using a camera or an integrated accelerometer, which could fit different use cases and constraints. A camera based one may be more difficult to implement, but could give more useful data, such as form detection and rating.
 
-Other relevant sources:
+See also:
 [Android motion sensor documentation](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion)
 
   
