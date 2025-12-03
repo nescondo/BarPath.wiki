@@ -267,4 +267,16 @@ fun detectDescent(pitch: Float) {
         }
     }
 ```
+
+Combined, these code segments will provide the base functionality for handling the gyroscope and detecting squat states. By using this code, a developer can integrate squat tracking within their own app, and add on additional features, such as specific stats to track and other features we did not include.
+
+
+Alternatively, a developer may decide to go with different methods of tracking, such as by using a camera or an integrated accelerometer, which could fit different use cases and constraints. A camera based one may be more difficult to implement, but could give more useful data, such as form detection and rating.
+
+Other relevant sources:
+[Android motion sensor documentation](https://developer.android.com/develop/sensors-and-location/sensors/sensors_motion)
+
+
+
+Alternatively, developers may 
   
