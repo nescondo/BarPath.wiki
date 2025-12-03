@@ -8,7 +8,6 @@ Development instructions:
 The gyroscope functionality should be declared in a viewmodel, and resemble something close to the following:
 
 ```
-
 class TrackingScreenViewModel(app: Application) : AndroidViewModel(app), SensorEventListener {
     private val _gyro = MutableStateFlow(FloatArray(3))
     val gyro = _gyro.asStateFlow()
@@ -37,9 +36,10 @@ fun startSensors() {
     fun stopSensors() {
         sensorManager.unregisterListener(this)
     }
-}```
+}
+```
 
-a
+this is 
 
 
 
