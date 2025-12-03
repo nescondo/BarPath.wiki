@@ -49,10 +49,6 @@ As for our squat state detection system, the main logic is as follows:
 ```
 override fun onSensorChanged(event: SensorEvent) {
         when (event.sensor.type) {
-            Sensor.TYPE_ACCELEROMETER -> {
-                _accel.value = event.values.clone()
-            }
-
             Sensor.TYPE_GYROSCOPE -> {
                 _gyro.value = event.values.clone()
 
@@ -89,5 +85,7 @@ override fun onSensorChanged(event: SensorEvent) {
         }
     }
 ```
+This method reads gyroscope updates, converts angular velocity into an actual pitch angle, and calculates how far the user has moved from their calibrated starting position. This pitch angle is then used to detect phases of each rep and records rep data such as depth and duration.
+
 
   
