@@ -1,8 +1,13 @@
 The specialty topic of focus in our project is using the integrated motion sensor in android phones. Specifially, we chose to use the integrated gyroscope to calculate all of the needed data relating to squatting. Our demo app uses the gyroscope to detect a series of phases during the squat, which allows rep count, duration, average speed, and lowest depth to be calculated effectively. The idea of this demo app is to allow people to track basic squat data easily and quickly, and save the data for later comparison.
 
 Requirements for current development:
-Android Studio Narwhal 3 Feature Drop | 2025.1.3
+
+Android Studio Narwhal 3 Feature Drop | 2025.1.3 
+[https://developer.android.com/studio/releases/past-releases/as-narwhal-3-feature-drop-release-notes](https://developer.android.com/studio/releases/past-releases/as-narwhal-3-feature-drop-release-notes)
 Gradle 8.13
+Kotlin 1.9+
+Android SDK 24+
+Phone with gyroscope sensor
 
 Development instructions:
 The gyroscope functionality should be declared in a viewmodel, and basic creation and functions should resemble something close to the following:
@@ -83,159 +88,6 @@ override fun onSensorChanged(event: SensorEvent) {
             }
         }
     }
-
-    // Tracking reps begin here
-    private fun startCalibration() {
-        println("in startCalibration")
-
-        _isCalibrating.value = true
-        _squatState.value = SquatState.CALIBRATING
-
-        integratedPitch = 0f
-        lastGyroTimestamp = 0L
-        _averageDepth.value = 0f
-        _averageRepTime.value = 0f
-
-        // wait 5 seconds (to put phone in pocket, set up under barbell, get into position, etc)
-        viewModelScope.launch {
-            delay(5000)
-
-            baselineAngle = 0f //should always be ~0
-            println("BASELINE PITCH: $baselineAngle")
-
-            _isCalibrating.value = false
-            _squatState.value = SquatState.READY
-        }
-    }
-
-    fun startTracking() {
-        println("in startTracking")
-
-        _isTracking.value = true
-        currentReps.clear()
-        currentRepNumber = 0
-        _repCount.value = 0
-        depthReached = false
-
-        integratedPitch = 0f
-        lastGyroTimestamp = 0L
-
-        startCalibration()
-    }
-
-    fun stopTracking(save: Boolean) {
-        println("Final reps: $currentReps")
-
-        _isTracking.value = false
-        lastGyroTimestamp = 0L
-        squatState = SquatState.AWAITING
-
-        val totalReps = currentReps.size
-        val totalDuration = currentReps.sumOf { it.totalDuration }
-        val avgSpeed =
-            if (totalDuration > 0) totalReps / (totalDuration / 1000f)
-            else 0f
-        val lowestDepth = currentReps.minOfOrNull { it.maxDepth } ?: 0f
-
-        if (save){
-            addWorkoutSet(totalReps, totalDuration.toFloat(), avgSpeed, lowestDepth)
-        }
-    }
-
-
-    fun detectDescent(pitch: Float) {
-        val pitchChange = abs(pitch - baselineAngle)
-        println("detectDescent: pitch=$pitch, baseline=$baselineAngle, pitchChange=$pitchChange")
-
-        if (pitchChange > 5f) {
-            println("DESCENDING")
-            _squatState.value = SquatState.DESCENDING
-
-            currentRepStartTime = System.currentTimeMillis()
-            currentRepMaxDepth = pitchChange
-        }
-    }
-
-    fun detectBottom(pitch: Float) {
-        val pitchChange = abs(pitch - baselineAngle)
-        println("detectBottom: pitchChange=$pitchChange, maxDepth=$currentRepMaxDepth")
-
-        // track max depth
-        if (pitchChange > currentRepMaxDepth) {
-            currentRepMaxDepth = pitchChange
-        }
-
-        // Check if minimum depth reached (parallel = 90, 5 degree threshold)
-        if (pitchChange >= minRequiredDepth - 5 && !depthReached) {
-            println("AT_BOTTOM (parallel reached at $pitchChange°)")
-            depthReached = true
-            _squatState.value = SquatState.AT_BOTTOM
-        }
-    }
-
-    fun checkAscent(pitch: Float) {
-        val pitchChange = abs(pitch - baselineAngle)
-        println("checkAscent: pitchChange=$pitchChange, maxDepth=$currentRepMaxDepth")
-
-        // Continue tracking max depth in case they go deeper
-        if (pitchChange > currentRepMaxDepth) {
-            currentRepMaxDepth = pitchChange
-        }
-
-        // Detect when starting to come back up (10 degree threshold)
-        if (depthReached && pitchChange < currentRepMaxDepth - 10f) {
-            println("ASCENDING")
-            _squatState.value = SquatState.ASCENDING
-        }
-    }
-
-    fun checkTop(pitch: Float) {
-
-        val pitchChange = abs(pitch - baselineAngle)
-        println("checkTop: pitchChange=$pitchChange")
-
-        // Back to starting position (within 5 degrees of baseline)
-        if (pitchChange <= 5f) {
-
-            val duration = System.currentTimeMillis() - currentRepStartTime
-
-            val completedRep = SquatRep(
-                repNumber = currentRepNumber,
-                totalDuration = duration,
-                maxDepth = currentRepMaxDepth
-            )
-
-            currentReps.add(completedRep)
-            currentRepNumber++
-            _repCount.value = currentRepNumber
-            println("REP COMPLETED: #$currentRepNumber, depth=${currentRepMaxDepth}°, duration=${duration}ms")
-            currentRepMaxDepth = 0f
-            depthReached = false
-            _squatState.value = SquatState.READY
-
-            //Update average depth
-            val totalDepth = currentReps.sumOf { it.maxDepth.toDouble() }
-            _averageDepth.value = (totalDepth / currentReps.size).toFloat()
-
-            //update average rep time
-            val totalTime = currentReps.sumOf { it.totalDuration.toDouble() }
-            _averageRepTime.value = (totalTime / currentReps.size).toFloat()
-        }
-    }
-
-    fun processRepData(pitch: Float) {
-        when (_squatState.value) {
-            SquatState.AWAITING -> {}
-            SquatState.CALIBRATING -> {}
-            SquatState.READY -> detectDescent(pitch)
-            SquatState.DESCENDING -> detectBottom(pitch)
-            SquatState.AT_BOTTOM -> checkAscent(pitch)
-            SquatState.ASCENDING -> checkTop(pitch)
-        }
-    }
 ```
 
-
-
-
-
+  
