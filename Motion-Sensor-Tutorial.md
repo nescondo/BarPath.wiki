@@ -7,9 +7,13 @@ Android Studio Narwhal 3 Feature Drop | 2025.1.3
 
 
 Gradle 8.13
+
 Kotlin 1.9+
+
 Android SDK 24+
+
 Phone with gyroscope sensor
+
 
 
 Technical summary:
